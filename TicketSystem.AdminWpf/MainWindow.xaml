@@ -1,0 +1,228 @@
+﻿<Window x:Class="TicketSystem.AdminWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Админ-панель"
+        Height="780"
+        Width="1250"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F4F6">
+
+    <Grid Margin="15">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+
+            <Border Width="250" Height="110" Margin="0,0,15,0" Background="#731637" CornerRadius="12">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Мероприятий" FontSize="18" Foreground="White" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="EventsCountText" Text="0" FontSize="36" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <Border Width="250" Height="110" Margin="0,0,15,0" Background="#00323C" CornerRadius="12">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Заказов" FontSize="18" Foreground="White" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="OrdersCountText" Text="0" FontSize="36" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <Border Width="250" Height="110" Background="#00142E" CornerRadius="12">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Выручка" FontSize="18" Foreground="White" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="RevenueText" Text="0 ₽" FontSize="30" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+
+        <TabControl Grid.Row="1">
+
+            <TabItem Header="Мероприятия">
+                <Grid Margin="10">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+
+                        <TextBox x:Name="SearchTextBox" Width="250" Height="35" Margin="0,0,10,0"/>
+
+                        <Button Content="Поиск" Width="120" Height="35" Margin="0,0,10,0" Click="SearchButton_Click"/>
+
+                        <Button Content="Обновить" Width="120" Height="35" Margin="0,0,10,0" Click="RefreshEventsButton_Click"/>
+
+                        <Button Content="Добавить" Width="120" Height="35" Margin="0,0,10,0" Click="AddEventButton_Click"/>
+
+                        <Button Content="Редактировать" Width="140" Height="35" Margin="0,0,10,0" Click="EditEventButton_Click"/>
+
+                        <Button Content="Удалить" Width="120" Height="35" Click="DeleteEventButton_Click"/>
+
+                    </StackPanel>
+
+                    <DataGrid x:Name="EventsDataGrid"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="260"/>
+                            <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="350"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding EventDate}" Width="170"/>
+                            <DataGridTextColumn Header="Площадка" Binding="{Binding VenueType}" Width="170"/>
+                            <DataGridTextColumn Header="Цена" Binding="{Binding TicketPrice}" Width="100"/>
+                            <DataGridTextColumn Header="Билетов" Binding="{Binding TotalTickets}" Width="100"/>
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Заказы">
+                <Grid Margin="10">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+
+                        <ComboBox x:Name="StatusFilterComboBox" Width="180" Height="35" Margin="0,0,10,0">
+                            <ComboBoxItem Content="Все"/>
+                            <ComboBoxItem Content="Оплачен"/>
+                        </ComboBox>
+
+                        <Button Content="Фильтр" Width="120" Height="35" Margin="0,0,10,0" Click="FilterOrdersButton_Click"/>
+
+                        <Button Content="Обновить" Width="120" Height="35" Click="RefreshOrdersButton_Click"/>
+
+                    </StackPanel>
+
+                    <DataGrid x:Name="OrdersDataGrid"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                            <DataGridTextColumn Header="Клиент" Binding="{Binding Customer.FullName}" Width="220"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Customer.Phone}" Width="150"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Customer.Email}" Width="220"/>
+                            <DataGridTextColumn Header="Мероприятие" Binding="{Binding Event.Title}" Width="260"/>
+                            <DataGridTextColumn Header="Кол-во билетов" Binding="{Binding Quantity}" Width="120"/>
+                            <DataGridTextColumn Header="Места" Binding="{Binding SelectedSeats}" Width="320"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate}" Width="170"/>
+                            <DataGridTextColumn Header="Сумма" Binding="{Binding TotalPrice}" Width="100"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Места">
+                <Grid Margin="10">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+
+                        <ComboBox x:Name="SeatEventsComboBox"
+                                  Width="350"
+                                  Height="35"
+                                  DisplayMemberPath="Title"
+                                  SelectionChanged="SeatEventsComboBox_SelectionChanged"
+                                  Margin="0,0,10,0"/>
+
+                        <Button Content="Обновить места"
+                                Width="150"
+                                Height="35"
+                                Margin="0,0,10,0"
+                                Click="RefreshSeatsButton_Click"/>
+
+                        <Button Content="Заблокировать выбранные"
+                                Width="190"
+                                Height="35"
+                                Margin="0,0,10,0"
+                                Click="BlockSelectedSeatsButton_Click"/>
+
+                        <Button Content="Разблокировать выбранные"
+                                Width="210"
+                                Height="35"
+                                Margin="0,0,10,0"
+                                Click="UnblockSelectedSeatsButton_Click"/>
+
+                        <Button Content="Очистить выбор"
+                                Width="140"
+                                Height="35"
+                                Click="ClearSeatSelectionButton_Click"/>
+
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+
+                        <Border Background="#00323C" Padding="10" CornerRadius="8" Margin="0,0,10,0">
+                            <TextBlock Text="Свободно" Foreground="White" FontWeight="Bold"/>
+                        </Border>
+
+                        <Border Background="#731637" Padding="10" CornerRadius="8" Margin="0,0,10,0">
+                            <TextBlock Text="Выбрано" Foreground="White" FontWeight="Bold"/>
+                        </Border>
+
+                        <Border Background="#999999" Padding="10" CornerRadius="8" Margin="0,0,10,0">
+                            <TextBlock Text="Заблокировано" Foreground="White" FontWeight="Bold"/>
+                        </Border>
+
+                        <Border Background="#111111" Padding="10" CornerRadius="8">
+                            <TextBlock Text="Продано" Foreground="White" FontWeight="Bold"/>
+                        </Border>
+
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="2"
+                                  HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Auto">
+
+                        <StackPanel>
+
+                            <Border Background="#731637"
+                                    CornerRadius="12"
+                                    Padding="15"
+                                    Margin="0,0,0,25"
+                                    Width="700"
+                                    HorizontalAlignment="Center">
+
+                                <TextBlock Text="СЦЕНА"
+                                           Foreground="White"
+                                           FontSize="24"
+                                           FontWeight="Bold"
+                                           HorizontalAlignment="Center"/>
+                            </Border>
+
+                            <StackPanel x:Name="SeatMapPanel" HorizontalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </ScrollViewer>
+
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+    </Grid>
+</Window>

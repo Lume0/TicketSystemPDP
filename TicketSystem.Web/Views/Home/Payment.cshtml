@@ -1,0 +1,96 @@
+﻿@model TicketSystem.Web.Models.PaymentModel
+
+@{
+    ViewData["Title"] = "Оплата";
+}
+
+<div class="payment-page">
+
+    <div class="payment-card">
+
+        <h1>Оплата билета</h1>
+
+        <p class="payment-subtitle">
+            Отсканируйте QR-код для оплаты
+        </p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="seat-error">
+                @ViewBag.Error
+            </div>
+        }
+
+        <div class="payment-info">
+
+            <div>
+                <span>Мероприятие</span>
+                <strong>@Model.EventTitle</strong>
+            </div>
+
+            <div>
+                <span>Покупатель</span>
+                <strong>@Model.FullName</strong>
+            </div>
+
+            <div>
+                <span>Количество билетов</span>
+                <strong>@Model.Quantity</strong>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.SelectedSeatsText))
+            {
+                <div>
+                    <span>Места</span>
+                    <strong>@Model.SelectedSeatsText</strong>
+                </div>
+            }
+
+            <div class="payment-total">
+                <span>К оплате</span>
+                <strong>@Model.TotalPrice ₽</strong>
+            </div>
+
+        </div>
+
+        <div class="qr-box">
+
+            <img src="~/images/qr.png"
+                 alt="QR код для оплаты"
+                 class="payment-qr-image" />
+
+        </div>
+
+        <form asp-action="CompletePayment" method="post">
+
+            <input type="hidden" asp-for="PaymentType" />
+            <input type="hidden" asp-for="EventId" />
+            <input type="hidden" asp-for="FullName" />
+            <input type="hidden" asp-for="Phone" />
+            <input type="hidden" asp-for="Email" />
+            <input type="hidden" asp-for="Quantity" />
+            <input type="hidden" asp-for="EventTitle" />
+            <input type="hidden" asp-for="TotalPrice" />
+            <input type="hidden" asp-for="SelectedSeatsText" />
+
+            @foreach (var seatId in Model.SeatIds)
+            {
+                <input type="hidden" name="SeatIds" value="@seatId" />
+            }
+
+            <button type="submit" class="payment-paid-button">
+                Я оплатил
+            </button>
+
+        </form>
+
+        <a asp-controller="Home"
+           asp-action="Details"
+           asp-route-id="@Model.EventId"
+           class="payment-back-button">
+            Назад
+        </a>
+
+    </div>
+
+</div>

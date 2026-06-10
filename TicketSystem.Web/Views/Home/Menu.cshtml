@@ -1,0 +1,90 @@
+﻿@model List<TicketSystem.Web.Models.EventModel>
+
+@{
+    ViewData["Title"] = "Выбор мероприятия";
+}
+
+<div class="menu-page">
+
+    <div class="menu-header">
+        <h1>Выбор мероприятия</h1>
+        <p>Коснитесь афиши, чтобы посмотреть подробности</p>
+    </div>
+
+    <div class="poster-grid">
+
+        @foreach (var item in Model)
+        {
+            <a class="poster-item"
+               asp-controller="Home"
+               asp-action="Details"
+               asp-route-id="@item.Id">
+
+                <div class="poster-image-box">
+
+                    @if (!string.IsNullOrWhiteSpace(item.PosterImage))
+                    {
+                        <img src="@item.PosterImage"
+                             alt="@item.Title" />
+                    }
+                    else
+                    {
+                        <div class="poster-empty">
+                            Афиша не добавлена
+                        </div>
+                    }
+
+                </div>
+
+                <div class="poster-info">
+
+                    <div class="poster-title">
+                        @item.Title
+                    </div>
+
+                    <div class="poster-bottom">
+
+                        <div class="poster-meta">
+                            @item.EventDate.ToString("dd.MM.yyyy") · @item.TicketPrice.ToString("N2") ₽
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(item.VenueType))
+                        {
+                            <div class="poster-meta">
+                                @item.VenueType
+                            </div>
+                        }
+
+                        <div class="poster-tickets">
+                            Осталось билетов: @item.TotalTickets
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </a>
+        }
+
+    </div>
+
+</div>
+
+<script>
+    let inactivityTimer;
+
+    function resetTimer() {
+        clearTimeout(inactivityTimer);
+
+        inactivityTimer = setTimeout(() => {
+            window.location.href = "/Home/Index";
+        }, 30000);
+    }
+
+    document.addEventListener("mousemove", resetTimer);
+    document.addEventListener("keydown", resetTimer);
+    document.addEventListener("click", resetTimer);
+    document.addEventListener("touchstart", resetTimer);
+
+    resetTimer();
+</script>

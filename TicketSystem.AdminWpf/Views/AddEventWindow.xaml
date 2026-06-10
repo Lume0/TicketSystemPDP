@@ -1,0 +1,71 @@
+﻿<Window x:Class="TicketSystem.AdminWpf.Views.AddEventWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление мероприятия"
+        Height="680"
+        Width="500"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20">
+            <StackPanel>
+
+                <TextBlock Text="Название мероприятия"/>
+                <TextBox x:Name="TitleTextBox" Height="30" Margin="0,5,0,10"/>
+
+                <TextBlock Text="Описание"/>
+                <TextBox x:Name="DescriptionTextBox"
+                         Height="80"
+                         Margin="0,5,0,10"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"/>
+
+                <TextBlock Text="Дата мероприятия"/>
+                <DatePicker x:Name="EventDatePicker" Height="30" Margin="0,5,0,10"/>
+
+                <TextBlock Text="Площадка проведения"/>
+                <ComboBox x:Name="VenueTypeComboBox"
+                          Height="30"
+                          Margin="0,5,0,10">
+                    <ComboBoxItem Content="Концертный зал"/>
+                    <ComboBoxItem Content="Фойе 2 этаж"/>
+                    <ComboBoxItem Content="Фойе 1 этаж"/>
+                    <ComboBoxItem Content="Главная площадь"/>
+                    <ComboBoxItem Content="Малый зал"/>
+                </ComboBox>
+
+                <TextBlock Text="Цена билета"/>
+                <TextBox x:Name="PriceTextBox" Height="30" Margin="0,5,0,10"/>
+
+                <TextBlock Text="Количество билетов"/>
+                <TextBox x:Name="TotalTicketsTextBox" Height="30" Margin="0,5,0,10"/>
+
+                <TextBlock Text="Афиша мероприятия"/>
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,10">
+                    <TextBox x:Name="PosterImageTextBox"
+                             Height="30"
+                             Width="330"
+                             IsReadOnly="True"
+                             Margin="0,0,10,0"/>
+
+                    <Button Content="Выбрать"
+                            Width="100"
+                            Height="30"
+                            Click="SelectPosterButton_Click"/>
+                </StackPanel>
+
+                <Image x:Name="PosterPreviewImage"
+                       Height="160"
+                       Stretch="Uniform"
+                       Margin="0,0,0,20"/>
+
+                <Button Content="Сохранить мероприятие"
+                        Height="40"
+                        FontSize="16"
+                        Click="SaveButton_Click"/>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Window>

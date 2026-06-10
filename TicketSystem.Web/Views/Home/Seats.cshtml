@@ -1,0 +1,113 @@
+﻿@model TicketSystem.Web.Models.BuySeatsModel
+
+@{
+    ViewData["Title"] = "Выбор мест";
+}
+
+<div class="seat-page">
+
+    <h1>Выбор мест</h1>
+
+    @if (Model.Event != null)
+    {
+        <h2>@Model.Event.Title</h2>
+        <p>@Model.Event.EventDate.ToString("dd.MM.yyyy") · @Model.Event.TicketPrice ₽</p>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="seat-error">
+            @ViewBag.Error
+        </div>
+    }
+
+    <form asp-action="Seats" method="post">
+
+        <input type="hidden" asp-for="EventId" />
+
+        <div class="stage">СЦЕНА</div>
+
+        <div class="seat-map">
+
+            @{
+                var rows = Model.Seats
+                .GroupBy(s => s.RowNumber)
+                .OrderBy(g => g.Key);
+            }
+
+            @foreach (var row in rows)
+            {
+                <div class="seat-row">
+
+                    <div class="row-label">Ряд @row.Key</div>
+
+                    <div class="row-seats">
+
+                        @foreach (var seat in row.OrderBy(s => s.SeatNumber))
+                        {
+                            var cssClass = seat.Status switch
+                            {
+                                "Продано" => "seat sold",
+                                "Заблокировано" => "seat blocked",
+                                _ => "seat free"
+                            };
+
+                            if (seat.Status == "Свободно")
+                            {
+                                <label class="@cssClass">
+                                    <input type="checkbox"
+                                           name="SeatIds"
+                                           value="@seat.Id" />
+                                    <span>@seat.SeatNumber</span>
+                                </label>
+                            }
+                            else
+                            {
+                                <div class="@cssClass">
+                                    <span>@seat.SeatNumber</span>
+                                </div>
+                            }
+                        }
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+        <div class="buyer-card">
+
+            <h3>Данные покупателя</h3>
+
+            <div class="mb-3">
+                <label>ФИО</label>
+                <input asp-for="FullName" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Телефон</label>
+                <input asp-for="Phone" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input asp-for="Email" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn-seat-buy">
+                Купить выбранные места
+            </button>
+
+            <a asp-controller="Home"
+               asp-action="Details"
+               asp-route-id="@Model.EventId"
+               class="btn-seat-back">
+                Назад
+            </a>
+
+        </div>
+
+    </form>
+
+</div>

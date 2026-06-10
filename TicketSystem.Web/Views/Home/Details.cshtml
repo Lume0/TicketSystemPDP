@@ -1,0 +1,116 @@
+﻿@model TicketSystem.Web.Models.EventModel
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="details-page">
+
+    <div class="details-card-adaptive">
+
+        <div class="details-poster-zone">
+
+            @if (!string.IsNullOrWhiteSpace(Model.PosterImage))
+            {
+                <img src="@Model.PosterImage"
+                     alt="@Model.Title" />
+            }
+            else
+            {
+                <div class="details-poster-empty">
+                    Афиша не добавлена
+                </div>
+            }
+
+        </div>
+
+        <div class="details-info-zone">
+
+            <h1>@Model.Title</h1>
+
+            <div class="details-meta-list">
+
+                <div>
+                    <strong>Дата:</strong> @Model.EventDate.ToString("dd.MM.yyyy")
+                </div>
+
+                <div>
+                    <strong>Площадка:</strong> @(string.IsNullOrWhiteSpace(Model.VenueType) ? Model.Place : Model.VenueType)
+                </div>
+
+                <div>
+                    <strong>Стоимость билета:</strong> @Model.TicketPrice ₽
+                </div>
+
+                <div>
+                    <strong>Осталось билетов:</strong> @Model.TotalTickets
+                </div>
+
+            </div>
+
+            <div class="details-description-box">
+                @Model.Description
+            </div>
+
+            <div class="details-buttons">
+
+                <a asp-controller="Home"
+                   asp-action="Menu"
+                   class="btn-details-back">
+                    Назад
+                </a>
+
+                @if (Model.TotalTickets > 0)
+                {
+                    @if (Model.VenueType == "Концертный зал")
+                    {
+                        <a asp-controller="Home"
+                           asp-action="Seats"
+                           asp-route-id="@Model.Id"
+                           class="btn-details-buy">
+                            Выбрать места
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Home"
+                           asp-action="Buy"
+                           asp-route-id="@Model.Id"
+                           class="btn-details-buy">
+                            Купить билет
+                        </a>
+                    }
+                }
+                else
+                {
+                    <button class="btn-details-disabled" disabled>
+                        Билеты закончились
+                    </button>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    let inactivityTimer;
+
+    function resetTimer() {
+        clearTimeout(inactivityTimer);
+
+        inactivityTimer = setTimeout(() => {
+            window.location.href = "/Home/Index";
+        }, 30000);
+    }
+
+    document.addEventListener("mousemove", resetTimer);
+    document.addEventListener("keydown", resetTimer);
+    document.addEventListener("click", resetTimer);
+    document.addEventListener("touchstart", resetTimer);
+
+    resetTimer();
+</script>

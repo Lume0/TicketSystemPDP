@@ -1,0 +1,82 @@
+﻿@model TicketSystem.Web.Models.OrderResultModel
+
+@{
+    ViewData["Title"] = "Покупка завершена";
+}
+
+<div class="success-page">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h1>Покупка успешно оформлена</h1>
+
+        <p class="success-message">
+            @Model.Message
+        </p>
+
+        <div class="success-info">
+
+            <div class="success-row">
+                <span>Номер заказа</span>
+                <strong>@Model.OrderId</strong>
+            </div>
+
+            <div class="success-row">
+                <span>Мероприятие</span>
+                <strong>@Model.Event</strong>
+            </div>
+
+            <div class="success-row">
+                <span>Покупатель</span>
+                <strong>@Model.Customer</strong>
+            </div>
+
+            <div class="success-row">
+                <span>Количество билетов</span>
+                <strong>@Model.Quantity</strong>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.SelectedSeats))
+            {
+                <div class="success-row">
+                    <span>Места</span>
+                    <strong>@Model.SelectedSeats</strong>
+                </div>
+            }
+
+            <div class="success-row total">
+                <span>Итоговая сумма</span>
+                <strong>@Model.Price ₽</strong>
+            </div>
+
+        </div>
+
+        <div class="success-buttons">
+
+            <a asp-controller="Home"
+               asp-action="Menu"
+               class="success-btn-main">
+                Вернуться к мероприятиям
+            </a>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="success-btn-secondary">
+                На главный экран
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    setTimeout(() => {
+        window.location.href = "/Home/Index";
+    }, 20000);
+</script>
